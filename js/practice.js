@@ -1,4 +1,5 @@
 import { checkAnswer, pickRandomEntry, pickDirection, getPromptForEntry } from './practiceLogic.js';
+import { renderDifficulty } from './entryCard.js';
 
 async function loadEntries() {
   const res = await fetch('data/entries.json');
@@ -36,6 +37,9 @@ function renderPrompt(container, entries) {
   typeTag.className = 'tag';
   typeTag.textContent = entry.type;
   meta.appendChild(typeTag);
+  if (entry.difficulty) {
+    meta.appendChild(renderDifficulty(entry.difficulty));
+  }
 
   const promptEl = document.createElement('p');
   promptEl.className = 'spanish-text';
@@ -57,6 +61,32 @@ function renderPrompt(container, entries) {
   submitBtn.textContent = 'Check';
 
   form.append(input, submitBtn);
+
+  // FR-11: hint is hidden by default and reset with each new prompt (this
+  // whole subtree is rebuilt per prompt, so no explicit reset is needed).
+  const hintRow = document.createElement('div');
+  hintRow.className = 'hint-row';
+  if (entry.hint) {
+    const hintBtn = document.createElement('button');
+    hintBtn.type = 'button';
+    hintBtn.className = 'secondary';
+    hintBtn.textContent = 'Show hint';
+    hintBtn.setAttribute('aria-expanded', 'false');
+
+    const hintText = document.createElement('p');
+    hintText.className = 'practice-hint';
+    hintText.textContent = entry.hint;
+    hintText.hidden = true;
+
+    hintBtn.addEventListener('click', () => {
+      const nowHidden = !hintText.hidden;
+      hintText.hidden = nowHidden;
+      hintBtn.textContent = nowHidden ? 'Show hint' : 'Hide hint';
+      hintBtn.setAttribute('aria-expanded', String(!nowHidden));
+    });
+
+    hintRow.append(hintBtn, hintText);
+  }
 
   const feedback = document.createElement('p');
   feedback.className = 'practice-feedback';
@@ -81,7 +111,7 @@ function renderPrompt(container, entries) {
     nextBtn.hidden = false;
   });
 
-  container.append(meta, promptEl, form, feedback, nextBtn);
+  container.append(meta, promptEl, form, hintRow, feedback, nextBtn);
   input.focus();
 }
 
