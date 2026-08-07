@@ -32,11 +32,29 @@
 - `package.json` added (no dependencies) solely to declare `"type": "module"`
   and the `npm test` script — does not add a build step or bundler.
 
+- `.github/workflows/deploy.yml`: GitHub Pages deploy workflow, triggers on
+  push to `main`.
+- `README.md`: run / test / deploy instructions, project structure, and how
+  rotation works.
+
 ## In progress
-- Nothing mid-flight.
+- Nothing mid-flight. All Phase 1 code, tests, and docs are complete and
+  committed on `dev`.
 
 ## Next
-- Add deploy config (GitHub Pages) and write `README.md`.
+- Nothing — Phase 1 is functionally done. See "Blockers" for the one
+  remaining step to satisfy the "deployed, publicly reachable URL"
+  acceptance criterion.
+
+## Blockers / decisions pending
+- **Deployment is not yet live.** `.github/workflows/deploy.yml` is written
+  and correct, but actually publishing requires: (1) pushing to `origin`
+  (currently only `dev` exists locally/remotely, no `main`), and (2) the
+  repo owner enabling "GitHub Actions" as the Pages source in
+  Settings → Pages. Both are user-facing/external actions (push to a
+  shared remote, change repo settings) that weren't taken without
+  explicit confirmation. Once approved, acceptance criterion "Deployed,
+  publicly reachable URL" (3.6) can be closed out.
 
 ## Blockers / decisions pending
 - None currently. See `reports/change-requests.md` for resolved ambiguities.
