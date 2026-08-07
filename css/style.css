@@ -146,3 +146,24 @@ button:hover {
 .error-state {
   color: var(--muted);
 }
+
+.view-toggle {
+  margin-bottom: 1rem;
+}
+
+.stepper-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.stepper-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper-position {
+  font-size: 0.85rem;
+  color: var(--muted);
+}

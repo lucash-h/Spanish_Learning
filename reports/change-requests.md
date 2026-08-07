@@ -48,6 +48,23 @@ days the app has been live, rather than retroactively "back-filling" history
 for years before the app existed. This is an implementation default, not a
 requirements deviation — nothing in the doc specifies an epoch.
 
+## New feature: stepper (cycle-through) mode on the history view
+
+Not driven by a requirement in `RequirementDoc.md` — the user directly asked
+for the ability to "cycle through words" beyond the daily word-of-day. FR-4
+only requires a history *list*; there's no FR for one-at-a-time browsing of
+past entries. This isn't a change to an existing requirement, so nothing
+about the existing FRs was touched.
+
+Implementation: `history.html` still renders the full dated list by default
+(keeps acceptance criterion 3.6 "History view lists all past entries with
+dates" satisfied). A "Cycle through entries" toggle switches to a
+single-entry view with Older/Newer buttons that step through the same
+`getHistory()`-derived array index by index, reusing the entry-card markup
+(now factored into `js/entryCard.js`, shared with `index.html`). No new data,
+no new rotation logic, no stored state — purely a second way to view data
+that already exists.
+
 ## Hosting: GitHub Pages instead of Netlify/Vercel
 
 Section 6 lists Netlify/Vercel free tier as the hosting choice, and 3.4 says

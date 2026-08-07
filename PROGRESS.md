@@ -37,14 +37,22 @@
 - `README.md`: run / test / deploy instructions, project structure, and how
   rotation works.
 
+- Extra (not in FR-1..FR-6, logged in `reports/change-requests.md`): history
+  view now has a "Cycle through entries" stepper — steps through past
+  entries one at a time (Older/Newer) reusing the entry-card UI, alongside
+  the existing full list (kept, to preserve acceptance criterion 3.6).
+  `js/entryCard.js` factored out of `js/app.js` so both the daily view and
+  the stepper share one rendering path. Verified in a real
+  headless-Chromium run (list count, stepper nav in both directions,
+  translation toggle inside the stepper, and toggling back to the list).
+
 ## In progress
-- Nothing mid-flight. All Phase 1 code, tests, and docs are complete and
-  committed on `dev`.
+- Nothing mid-flight. Not yet committed — awaiting user go-ahead.
 
 ## Next
-- Nothing — Phase 1 is functionally done. See "Blockers" for the one
-  remaining step to satisfy the "deployed, publicly reachable URL"
-  acceptance criterion.
+- Commit the history-stepper feature once approved. Otherwise Phase 1 is
+  functionally done. See "Blockers" for the one remaining step to satisfy
+  the "deployed, publicly reachable URL" acceptance criterion.
 
 ## Blockers / decisions pending
 - **Deployment is not yet live.** `dev` and `main` are both pushed to
