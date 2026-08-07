@@ -47,14 +47,14 @@
   acceptance criterion.
 
 ## Blockers / decisions pending
-- **Deployment is not yet live.** `.github/workflows/deploy.yml` is written
-  and correct, but actually publishing requires: (1) pushing to `origin`
-  (currently only `dev` exists locally/remotely, no `main`), and (2) the
-  repo owner enabling "GitHub Actions" as the Pages source in
-  Settings → Pages. Both are user-facing/external actions (push to a
-  shared remote, change repo settings) that weren't taken without
-  explicit confirmation. Once approved, acceptance criterion "Deployed,
-  publicly reachable URL" (3.6) can be closed out.
+- **Deployment is not yet live.** `dev` and `main` are both pushed to
+  `origin` (user approved), so `.github/workflows/deploy.yml` has run on
+  push to `main`. It will fail, though, until the repo owner enables
+  "GitHub Actions" as the Pages source at
+  https://github.com/lucash-h/Spanish_Learning/settings/pages — that's a
+  repo-settings change only the owner can make. Once done, the site
+  should be live at https://lucash-h.github.io/Spanish_Learning/, closing
+  out acceptance criterion "Deployed, publicly reachable URL" (3.6).
 
 ## Blockers / decisions pending
 - None currently. See `reports/change-requests.md` for resolved ambiguities.
