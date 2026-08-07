@@ -1,0 +1,58 @@
+# Change Requests / Decisions Log
+
+This file logs places where I deviated from, or made a judgment call resolving
+ambiguity in, `RequirementDoc.md`. Per `CLAUDE.md`, no requirement is changed
+unilaterally without being logged here first, and the documented requirement
+is still built to unless genuinely impossible.
+
+## Filename mismatch (not a requirement change, noted for clarity)
+
+`CLAUDE.md` says: "Build Phase 1 only as defined in
+`spanish-app-mvp-requirements.md` in the repo root." The actual file in the
+repo root is `RequirementDoc.md`. There is no other requirements file. I am
+treating `RequirementDoc.md` as the canonical requirements doc referenced by
+`CLAUDE.md`. No content decision was made here — just a filename note in case
+the mismatch is unintentional.
+
+## Open question (section 7): history data storage — resolved as "neither"
+
+Section 7 asks whether history/vocab log data should be per-browser
+(localStorage) or synced somewhere. For Phase 1, neither is needed: rotation
+is fully deterministic (FR-2, FR-6), so the entry for *any* past date can be
+recomputed on the fly from `data/entries.json` plus the date — there is
+nothing stateful to store. The history view (FR-4) is implemented by
+iterating dates from a fixed launch epoch to today and recomputing each
+day's entry. This is the simplest option that satisfies Phase 1 and avoids
+introducing any storage layer (local or synced) that Phase 1 doesn't need.
+
+## Data model: `date_featured` is computed, not stored
+
+Section 3.3's `entries` data model lists `date_featured` as a field on each
+entry. In the seed JSON file (FR-5, hand-editable, single file), I did not
+store `date_featured` per entry. Storing it would require the file to be
+re-edited by hand as time passes, or it would drift out of sync with actual
+rotation — contradicting "hand-editable without tooling" (3.4) and
+determinism (FR-2). Instead, `date_featured` is derived at runtime from a
+fixed epoch date + the entry's fixed position in the array (index = days
+since epoch, mod entry count). The seed file only stores the static per-entry
+fields (id, spanish_text, english_text, type, source, difficulty). This is
+functionally equivalent to the data model's intent (every entry has a
+computable date_featured) without the maintenance burden.
+
+## Rotation epoch choice
+
+Rotation needs a fixed reference date ("day 0") to compute a deterministic
+index. I used the app's build date (2026-08-06) as the epoch rather than an
+arbitrary earlier date. This keeps the history view (FR-4) bounded to actual
+days the app has been live, rather than retroactively "back-filling" history
+for years before the app existed. This is an implementation default, not a
+requirements deviation — nothing in the doc specifies an epoch.
+
+## Hosting: GitHub Pages instead of Netlify/Vercel
+
+Section 6 lists Netlify/Vercel free tier as the hosting choice, and 3.4 says
+"preferred" not mandated. Since the project already lives in a GitHub repo
+and Phase 1 is plain static files with zero build step, GitHub Pages is an
+equally zero-cost static host with one less external account/service to set
+up. The output is plain static HTML/CSS/JS with no host-specific config, so
+it deploys unmodified to Netlify or Vercel too if preferred later.
