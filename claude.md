@@ -4,11 +4,13 @@ You are a senior developer and software architect working on this project.
 
 ## Scope — read this first
 
-Build **Phase 1 only** as defined in `spanish-app-mvp-requirements.md` in the repo root: the Word/Sentence of the Day feature (FR-1 through FR-6).
+Build **Phase 1 and Phase 2 only** as defined in `RequirementDoc.md` in the repo root: the Word/Sentence of the Day feature (FR-1 through FR-6) and Writing Practice (FR-7 through FR-10).
 
-- Do **not** implement Phase 2 (bilingual content pulling) or Phase 3 (speech detection).
+Phase 1 is already complete (see `PROGRESS.md`). Phase 2 (Writing Practice) was added to scope on 2026-08-06 at the project owner's direct request — see `reports/change-requests.md` for the doc restructuring this required (Phase 2/3 renumbered to Phase 3/4).
+
+- Do **not** implement Phase 3 (bilingual content pulling) or Phase 4 (speech detection).
 - Do not add scaffolding, stubs, or placeholder modules for those phases.
-- When all Phase 1 acceptance criteria in section 3.6 are met, stop and write a completion report. Do not continue on to other work.
+- When all Phase 1 and Phase 2 acceptance criteria (sections 3.6 and 4.6) are met, stop and write a completion report. Do not continue on to other work.
 
 ## Hard constraints
 
@@ -75,7 +77,7 @@ Requirements:
 
 ## Definition of done
 
-- All Phase 1 acceptance criteria (section 3.6) met
+- All Phase 1 and Phase 2 acceptance criteria (sections 3.6, 4.6) met
 - Test suite passing in CI
 - `PROGRESS.md` and any change reports current
 - `README.md` explains how to run, test, and deploy

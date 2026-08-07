@@ -83,6 +83,27 @@ way have no date tag (`entryCard.js`'s `date` param is now optional) since
 they aren't tied to a specific day. No new data, no persisted state, no
 change to rotation logic.
 
+## Scope change: Phase 2 (Writing Practice) added, old Phase 2/3 renumbered
+
+Per direct instruction from the project owner (not a unilateral change), scope
+was expanded past Phase 1. The request was for translation writing practice
+(type the English for a shown Spanish word/sentence, or vice versa) — a
+feature that didn't exist anywhere in `RequirementDoc.md`. It doesn't match
+old Phase 2 (bilingual RSS article pulling) or old Phase 3 (spoken practice
+via Web Speech API), so rather than force-fitting it into either, it was
+inserted as a new Phase 2 with its own FRs (FR-7–FR-10), and the two existing
+post-MVP phases were renumbered: old Phase 2 (article pulling) → Phase 3
+(FR-11–FR-14), old Phase 3 (speech) → Phase 4 (FR-15–FR-18). `CLAUDE.md`'s
+scope section was updated to match (Phase 1 + Phase 2 now in scope; Phase 3/4
+still explicitly out of scope).
+
+Design decision made resolving the new open question this raised (should
+practice attempts be scored/logged over time?): scoped out of Phase 2 per the
+user's own answer that writing practice should be standalone, using only the
+existing `data/entries.json` set — no persisted attempt history, no new data
+model. Noted as a new open question in section 8 for a possible future phase,
+not built now.
+
 ## Hosting: GitHub Pages instead of Netlify/Vercel
 
 Section 6 lists Netlify/Vercel free tier as the hosting choice, and 3.4 says

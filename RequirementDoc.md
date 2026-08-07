@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-A free, self-built Spanish learning app centered on three features: a daily word/sentence highlight, bilingual (EN↔ES) content ingestion, and speech practice. The MVP scope covers only Feature 1 (Word/Sentence of the Day), with Features 2 and 3 defined here for planning but built in later phases.
+A free, self-built Spanish learning app centered on four features: a daily word/sentence highlight, translation writing practice, bilingual (EN↔ES) content ingestion, and speech practice. The MVP scope covers Feature 1 (Word/Sentence of the Day) and Feature 2 (Writing Practice), with Features 3 and 4 defined here for planning but built in later phases.
 
 **Goal:** Ship something usable daily within the first build cycle, using only free/no-cost tools and infrastructure.
 
@@ -66,21 +66,56 @@ entries
 
 ---
 
-## 4. Phase 2 (Post-MVP): Bilingual Content Pulling
+## 4. Phase 2: Writing Practice
 
 ### 4.1 User stories
-- As a learner, I want the app to pull in real Spanish articles so I'm exposed to natural language.
-- As a learner, I want to translate content either EN→ES or ES→EN so I can read in whichever direction helps me learn.
+- As a learner, I want to be shown a Spanish word or sentence and type the English translation, so I can practice recall in that direction.
+- As a learner, I want to be shown an English word or sentence and type the Spanish translation, so I can practice the other direction.
+- As a learner, I want immediate feedback on whether my answer was right, and to see the correct answer if I got it wrong.
 
 ### 4.2 Functional requirements
 | ID | Requirement |
 |----|-------------|
-| FR-7 | App periodically fetches articles from a configured set of free RSS feeds (Spanish-language sources). |
-| FR-8 | Articles are translated using a free translation engine (e.g., LibreTranslate self-hosted, or Argos Translate offline). |
-| FR-9 | User can view an article in Spanish, English, or side-by-side. |
-| FR-10 | User can select unknown words/phrases from an article to add to the `entries` dataset for future word-of-day rotation (requires manual approval before saving). |
+| FR-7 | App can present a practice prompt drawn from any entry in `data/entries.json` (not limited to the current word of the day), showing either the Spanish text or the English text. |
+| FR-8 | User can choose the practice direction (ES→EN or EN→ES) per prompt, or have it randomized. |
+| FR-9 | User types an answer and submits it; the app compares it against the expected translation and shows correct/incorrect feedback plus the expected answer. |
+| FR-10 | Answer checking is a simple string comparison (case-insensitive, leading/trailing whitespace trimmed) — no fuzzy matching, synonyms, or grammar grading, consistent with the MVP non-goal of "grammar grading." |
 
 ### 4.3 Data model additions
+None. Practice prompts are drawn from the existing `entries` fields (`spanish_text`, `english_text`); no new stored fields and no persisted practice-attempt history in this phase.
+
+### 4.4 Non-functional requirements
+- Fully static, client-side only — no new dependencies, no backend, no API keys.
+- Practice session state (current prompt/direction) does not need to persist across page reloads.
+
+### 4.5 Out of scope for Phase 2
+- Persisted practice-attempt history or scoring over time (would need storage — see open question in section 7).
+- Fuzzy/synonym-aware answer checking or partial credit.
+- Practicing against Phase 3 article content (Phase 2 only draws from `data/entries.json`).
+
+### 4.6 Phase 2 acceptance criteria
+- [ ] User can select or be assigned a practice direction (ES→EN or EN→ES).
+- [ ] User can type an answer and submit it.
+- [ ] App shows correct/incorrect feedback and the expected answer.
+- [ ] Works fully static/offline, zero recurring cost.
+
+---
+
+## 5. Phase 3 (Post-MVP): Bilingual Content Pulling
+
+### 5.1 User stories
+- As a learner, I want the app to pull in real Spanish articles so I'm exposed to natural language.
+- As a learner, I want to translate content either EN→ES or ES→EN so I can read in whichever direction helps me learn.
+
+### 5.2 Functional requirements
+| ID | Requirement |
+|----|-------------|
+| FR-11 | App periodically fetches articles from a configured set of free RSS feeds (Spanish-language sources). |
+| FR-12 | Articles are translated using a free translation engine (e.g., LibreTranslate self-hosted, or Argos Translate offline). |
+| FR-13 | User can view an article in Spanish, English, or side-by-side. |
+| FR-14 | User can select unknown words/phrases from an article to add to the `entries` dataset for future word-of-day rotation (requires manual approval before saving). |
+
+### 5.3 Data model additions
 ```
 articles
   id
@@ -91,27 +126,27 @@ articles
   translated       // bool
 ```
 
-### 4.4 Non-functional requirements
+### 5.4 Non-functional requirements
 - Translation must run on free infrastructure (self-hosted or offline) — no per-request paid API calls.
 - Fetch job should be schedulable but can run manually for MVP-of-this-phase.
 
 ---
 
-## 5. Phase 3 (Post-MVP): Speech Detection
+## 6. Phase 4 (Post-MVP): Speech Detection
 
-### 5.1 User stories
+### 6.1 User stories
 - As a learner, I want to read a sentence aloud and see if I said it correctly.
 - As a learner, I want a log of my speaking attempts so I can track improvement.
 
-### 5.2 Functional requirements
+### 6.2 Functional requirements
 | ID | Requirement |
 |----|-------------|
-| FR-11 | App can capture spoken audio via the browser and transcribe it (Web Speech API `SpeechRecognition`). |
-| FR-12 | App compares the transcript against the target sentence using basic string similarity (not full grammar grading). |
-| FR-13 | App can read a target sentence aloud via TTS (`SpeechSynthesis`) so the user has a reference pronunciation. |
-| FR-14 | Each attempt is logged with transcript, target, and a pass/fail or similarity score. |
+| FR-15 | App can capture spoken audio via the browser and transcribe it (Web Speech API `SpeechRecognition`). |
+| FR-16 | App compares the transcript against the target sentence using basic string similarity (not full grammar grading). |
+| FR-17 | App can read a target sentence aloud via TTS (`SpeechSynthesis`) so the user has a reference pronunciation. |
+| FR-18 | Each attempt is logged with transcript, target, and a pass/fail or similarity score. |
 
-### 5.3 Data model additions
+### 6.3 Data model additions
 ```
 speech_attempts
   id
@@ -121,26 +156,27 @@ speech_attempts
   timestamp
 ```
 
-### 5.4 Non-functional requirements
+### 6.4 Non-functional requirements
 - No audio is sent to any paid or third-party server — transcription happens via the browser-native API only.
 - Feature degrades gracefully (hidden or disabled) in browsers without Web Speech API support.
 
 ---
 
-## 6. Tech stack summary
+## 7. Tech stack summary
 
 | Layer | Choice | Cost |
 |---|---|---|
 | Frontend | Static HTML/JS or React | Free |
 | Hosting | Netlify / Vercel free tier | Free |
-| Storage | JSON file (Phase 1) → SQLite (Phase 2+) | Free |
+| Storage | JSON file (Phase 1) → SQLite (Phase 3+) | Free |
 | Translation | LibreTranslate (self-hosted) or Argos Translate (offline) | Free |
 | Content source | Free RSS feeds | Free |
 | Speech-to-text / TTS | Browser Web Speech API | Free |
 
 ---
 
-## 7. Open questions
+## 8. Open questions
 - Which RSS sources to use for Spanish content (needs a short vetting pass for free/open feeds).
-- Whether Phase 2 translation runs self-hosted (needs a place to host it) or fully offline via Argos in-browser (WASM) to avoid any server at all.
+- Whether Phase 3 translation runs self-hosted (needs a place to host it) or fully offline via Argos in-browser (WASM) to avoid any server at all.
 - Whether history/vocab log data should be per-browser (localStorage) or synced somewhere — affects whether a backend is ever needed at all.
+- Whether Phase 2 writing-practice attempts should eventually be logged/scored over time (would turn "no persisted history" into a real requirement, and likely need `localStorage` at minimum) — deferred, not required for Phase 2's MVP.
