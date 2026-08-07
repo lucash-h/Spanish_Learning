@@ -28,16 +28,29 @@
   the real system clock (`new Date()` with no args) is never used inside
   the rotation unit tests.
 
-### 2. Data integrity (`js/validateEntries.js` + `data/entries.json`) — FR-5
+### 2. Data integrity (`js/validateEntries.js` + `data/entries.json`) — FR-5, FR-11
 - Every entry in the real seed file has all required fields
   (`id`, `spanish_text`, `english_text`, `type`, `source`) non-empty.
 - Every entry's `type` is exactly `"word"` or `"sentence"`.
 - Every entry's `difficulty`, when present, is an integer 1-5.
 - No duplicate `id` values in the seed file.
-- The seed file has at least 30 entries (FR-5's "~30+").
+- The seed file has at least 30 entries (FR-5's original "~30+" floor).
+- **Hints (FR-11):** every entry in the real seed file has a non-empty
+  `hint`, and no `hint` contains its own `spanish_text` or `english_text`
+  as a substring (case-insensitive) — a hint that contains the answer
+  fails its purpose. Checked both as a `validateEntry` unit rule and
+  against the real seed file.
+- **No duplicate translations:** no two entries share a `spanish_text` or
+  an `english_text` (case-insensitive). This is a correctness requirement
+  for practice, not just tidiness: two entries sharing an `english_text`
+  give the EN→ES prompt two legitimate answers, but FR-10's exact match
+  accepts only one, so the learner would be marked wrong for a correct
+  answer. Regression test for a real collision found while expanding the
+  dataset (`el desafío` / `el reto` both glossed "the challenge").
 - Unit tests for `validateEntry`/`validateEntries` themselves, using small
   synthetic fixtures, covering: a fully valid entry, a missing field, an
-  invalid type, an out-of-range difficulty, and a duplicate id.
+  invalid type, an out-of-range difficulty, a duplicate id, an
+  answer-leaking hint, a blank hint, and duplicate texts.
 
 ### 3. History (`js/rotation.js`'s `getHistory`) — FR-4
 - For an injected date range, `getHistory` returns one entry per calendar

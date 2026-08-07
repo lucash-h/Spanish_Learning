@@ -16,12 +16,45 @@ test('every entry in the seed file passes validation', () => {
   assert.deepEqual(errors, []);
 });
 
-test('entries have no duplicate spanish_text (sanity, not a hard FR)', () => {
-  const seen = new Set();
-  const dupes = [];
-  for (const entry of entries) {
-    if (seen.has(entry.spanish_text)) dupes.push(entry.spanish_text);
-    seen.add(entry.spanish_text);
+// Duplicate texts are a practice-correctness problem, not just untidiness:
+// two entries sharing an english_text give the EN->ES prompt two valid
+// answers while FR-10's exact match accepts only one.
+for (const field of ['spanish_text', 'english_text']) {
+  test(`entries have no duplicate ${field}`, () => {
+    const seen = new Set();
+    const dupes = [];
+    for (const entry of entries) {
+      const key = entry[field].toLowerCase();
+      if (seen.has(key)) dupes.push(entry[field]);
+      seen.add(key);
+    }
+    assert.deepEqual(dupes, []);
+  });
+}
+
+test('every entry has a non-empty hint (FR-11)', () => {
+  const missing = entries.filter((e) => typeof e.hint !== 'string' || e.hint.trim() === '');
+  assert.deepEqual(missing.map((e) => e.id), []);
+});
+
+test('no hint gives away its own answer (FR-11)', () => {
+  const leaking = entries.filter((e) => {
+    const hint = e.hint.toLowerCase();
+    return hint.includes(e.spanish_text.toLowerCase())
+      || hint.includes(e.english_text.toLowerCase());
+  });
+  assert.deepEqual(leaking.map((e) => e.id), []);
+});
+
+test('seed file covers the full difficulty range 1-5', () => {
+  const levels = new Set(entries.map((e) => e.difficulty));
+  for (const level of [1, 2, 3, 4, 5]) {
+    assert.ok(levels.has(level), `no entries at difficulty ${level}`);
   }
-  assert.deepEqual(dupes, []);
+});
+
+test('seed file contains both words and sentences', () => {
+  const types = new Set(entries.map((e) => e.type));
+  assert.ok(types.has('word'));
+  assert.ok(types.has('sentence'));
 });

@@ -47,3 +47,56 @@ test('duplicate ids are reported across the collection', () => {
   const errors = validateEntries(entries);
   assert.ok(errors.some((e) => e.includes('duplicate id')));
 });
+
+test('missing hint is fine (optional field)', () => {
+  const entry = validEntry();
+  delete entry.hint;
+  assert.deepEqual(validateEntry(entry), []);
+});
+
+test('a valid hint that gives nothing away has no errors', () => {
+  const entry = validEntry({ hint: 'The most basic greeting.' });
+  assert.deepEqual(validateEntry(entry), []);
+});
+
+test('blank hint is reported', () => {
+  const entry = validEntry({ hint: '   ' });
+  const errors = validateEntry(entry);
+  assert.ok(errors.some((e) => e.includes('hint must be a non-empty string')));
+});
+
+test('hint containing the english_text is reported (FR-11)', () => {
+  const entry = validEntry({ hint: 'You say hello when you arrive.' });
+  const errors = validateEntry(entry);
+  assert.ok(errors.some((e) => e.includes('english_text')));
+});
+
+test('hint containing the spanish_text is reported (FR-11)', () => {
+  const entry = validEntry({ hint: 'Say hola to greet someone.' });
+  const errors = validateEntry(entry);
+  assert.ok(errors.some((e) => e.includes('spanish_text')));
+});
+
+test('answer-leak check is case-insensitive', () => {
+  const entry = validEntry({ hint: 'Just say HELLO.' });
+  const errors = validateEntry(entry);
+  assert.ok(errors.some((e) => e.includes('english_text')));
+});
+
+test('duplicate english_text is reported across the collection', () => {
+  const entries = [
+    validEntry({ id: 'a', spanish_text: 'el desafío' }),
+    validEntry({ id: 'b', spanish_text: 'el reto' }),
+  ];
+  const errors = validateEntries(entries);
+  assert.ok(errors.some((e) => e.includes('duplicate english_text')));
+});
+
+test('duplicate spanish_text is reported across the collection', () => {
+  const entries = [
+    validEntry({ id: 'a', english_text: 'hello' }),
+    validEntry({ id: 'b', english_text: 'hi there' }),
+  ];
+  const errors = validateEntries(entries);
+  assert.ok(errors.some((e) => e.includes('duplicate spanish_text')));
+});
