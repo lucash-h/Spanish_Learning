@@ -151,6 +151,10 @@ button:hover {
   margin-bottom: 1rem;
 }
 
+#browse-section {
+  margin-top: 1.5rem;
+}
+
 .stepper-nav {
   display: flex;
   align-items: center;

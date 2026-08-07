@@ -2,7 +2,10 @@ import { formatDateISO } from './rotation.js';
 
 // Renders a single entry into `container` in the shared card layout
 // (Spanish text, toggleable translation, type/difficulty/date tags).
-// Shared by app.js (today's entry) and history.js (stepper view).
+// Shared by app.js (today's entry + "browse other words" stepper) and
+// history.js (history stepper view). `date` is optional — entries browsed
+// outside of the date-rotation context (e.g. the full-set browser) have no
+// associated date, so the date tag is omitted when it's not passed.
 export function renderEntryCard(container, entry, date) {
   container.innerHTML = '';
 
@@ -19,10 +22,12 @@ export function renderEntryCard(container, entry, date) {
     meta.appendChild(diffTag);
   }
 
-  const dateTag = document.createElement('span');
-  dateTag.className = 'tag';
-  dateTag.textContent = formatDateISO(date);
-  meta.appendChild(dateTag);
+  if (date) {
+    const dateTag = document.createElement('span');
+    dateTag.className = 'tag';
+    dateTag.textContent = formatDateISO(date);
+    meta.appendChild(dateTag);
+  }
 
   const spanish = document.createElement('p');
   spanish.className = 'spanish-text';

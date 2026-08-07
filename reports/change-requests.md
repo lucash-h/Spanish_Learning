@@ -65,6 +65,24 @@ single-entry view with Older/Newer buttons that step through the same
 no new rotation logic, no stored state — purely a second way to view data
 that already exists.
 
+## New feature: "browse other words" stepper on the today view
+
+Also not driven by a requirement — the user wants a way to look at more
+than just today's single featured entry (FR-1 intentionally limits the
+featured slot to exactly one entry per day) without waiting for rotation.
+Nothing about FR-1/FR-2/FR-6 changes: the deterministic word-of-day still
+renders first and is unaffected.
+
+Implementation: `index.html` gained a "Browse other words" toggle below the
+entry card. It opens a stepper (shared `js/stepper.js`, extracted from the
+history stepper) over the *full* `data/entries.json` array in file order,
+starting at today's featured entry's index, wrapping around at both ends
+(unlike the bounded history stepper — there's no "oldest"/"newest" concept
+for a static list browsed outside of the date rotation). Entries shown this
+way have no date tag (`entryCard.js`'s `date` param is now optional) since
+they aren't tied to a specific day. No new data, no persisted state, no
+change to rotation logic.
+
 ## Hosting: GitHub Pages instead of Netlify/Vercel
 
 Section 6 lists Netlify/Vercel free tier as the hosting choice, and 3.4 says

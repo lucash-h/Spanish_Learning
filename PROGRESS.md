@@ -38,21 +38,31 @@
   rotation works.
 
 - Extra (not in FR-1..FR-6, logged in `reports/change-requests.md`): history
-  view now has a "Cycle through entries" stepper — steps through past
-  entries one at a time (Older/Newer) reusing the entry-card UI, alongside
-  the existing full list (kept, to preserve acceptance criterion 3.6).
+  view has a "Cycle through entries" stepper — steps through past entries
+  one at a time (Older/Newer) reusing the entry-card UI, alongside the
+  existing full list (kept, to preserve acceptance criterion 3.6).
   `js/entryCard.js` factored out of `js/app.js` so both the daily view and
-  the stepper share one rendering path. Verified in a real
-  headless-Chromium run (list count, stepper nav in both directions,
-  translation toggle inside the stepper, and toggling back to the list).
+  the stepper share one rendering path. Committed as `c99730a`.
+- Extra (also logged in `reports/change-requests.md`): `index.html` (today
+  view) has a "Browse other words" stepper — steps through the *full*
+  entry set (not date-bound), wrapping at both ends, starting from today's
+  featured entry. `js/stepper.js` factored out of `history.js` so both
+  steppers share one implementation (direction now expressed as explicit
+  left/right index deltas + optional wrap, after a bug where the reused
+  Older/Newer semantics silently reversed Previous/Next on the browse
+  stepper — caught by a headless-Chromium check, fixed before commit).
+  `entryCard.js`'s date tag is now optional since browsed entries aren't
+  tied to a specific day.
 
 ## In progress
-- Nothing mid-flight. Not yet committed — awaiting user go-ahead.
+- Nothing mid-flight. "Browse other words" is implemented, tested
+  (16/16 `npm test`), and verified in headless Chromium; not yet committed.
 
 ## Next
-- Commit the history-stepper feature once approved. Otherwise Phase 1 is
-  functionally done. See "Blockers" for the one remaining step to satisfy
-  the "deployed, publicly reachable URL" acceptance criterion.
+- Commit the "browse other words" feature once approved, then push. Phase 1
+  itself is otherwise functionally done — see "Blockers" for the one
+  remaining step to satisfy the "deployed, publicly reachable URL"
+  acceptance criterion.
 
 ## Blockers / decisions pending
 - **Deployment is not yet live.** `dev` and `main` are both pushed to

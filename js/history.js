@@ -1,5 +1,5 @@
 import { getHistory, formatDateISO, EPOCH } from './rotation.js';
-import { renderEntryCard } from './entryCard.js';
+import { renderStepper } from './stepper.js';
 
 async function loadEntries() {
   const res = await fetch('data/entries.json');
@@ -36,41 +36,10 @@ function renderList(container, items) {
   container.appendChild(list);
 }
 
-// Single-entry stepper: lets the user step through history items one at a
-// time (oldest <-> newest) instead of scanning the flat list. `items` is
-// ordered most-recent-first (as returned by getHistory); `index` is the
-// position within that array.
-function renderStepper(container, items, index) {
-  container.innerHTML = '';
-
-  const nav = document.createElement('div');
-  nav.className = 'stepper-nav';
-
-  const olderBtn = document.createElement('button');
-  olderBtn.type = 'button';
-  olderBtn.textContent = '← Older';
-  olderBtn.disabled = index >= items.length - 1;
-  olderBtn.addEventListener('click', () => renderStepper(container, items, index + 1));
-
-  const position = document.createElement('span');
-  position.className = 'stepper-position';
-  position.textContent = `${items.length - index} of ${items.length}`;
-
-  const newerBtn = document.createElement('button');
-  newerBtn.type = 'button';
-  newerBtn.textContent = 'Newer →';
-  newerBtn.disabled = index <= 0;
-  newerBtn.addEventListener('click', () => renderStepper(container, items, index - 1));
-
-  nav.append(olderBtn, position, newerBtn);
-
-  const card = document.createElement('div');
-  card.className = 'card stepper-card';
-  const { date, entry } = items[index];
-  renderEntryCard(card, entry, date);
-
-  container.append(nav, card);
-}
+// `items` is ordered most-recent-first (as returned by getHistory).
+const historyStepperOptions = {
+  positionText: (index, count) => `${count - index} of ${count}`,
+};
 
 function renderHistory(container, items) {
   container.innerHTML = '';
@@ -101,7 +70,7 @@ function renderHistory(container, items) {
     stepperView.hidden = !showingStepper;
     viewToggle.textContent = showingStepper ? 'Back to list' : 'Cycle through entries';
     if (showingStepper && stepperView.childElementCount === 0) {
-      renderStepper(stepperView, items, 0);
+      renderStepper(stepperView, items, 0, historyStepperOptions);
     }
   });
 
