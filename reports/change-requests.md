@@ -104,6 +104,45 @@ existing `data/entries.json` set — no persisted attempt history, no new data
 model. Noted as a new open question in section 8 for a possible future phase,
 not built now.
 
+## Phase 1/2 revision: hints, larger dataset, visual redesign
+
+Requested directly by the project owner on 2026-08-06: revise the existing
+Phase 1/2 implementation to look and feel better, add hints to writing
+practice, and grow the entry dataset substantially. Doc changes made to
+match, rather than building undocumented behaviour:
+
+- **FR-11 added** to Phase 2 — a per-entry, hand-written contextual hint,
+  revealable on demand, which must not contain the answer. Chosen over a
+  progressive letter-reveal hint (the alternative considered) because the
+  owner picked contextual clues; it's more useful for learning but means
+  every entry needs a hand-authored hint, which is the main cost of this
+  change.
+- **`hint` added to the Phase 1 data model** (section 3.3). It's used by
+  Phase 2 but stored per entry, so it belongs to the entry model.
+- **FR-5 reworded** — the "~30+ entries" launch minimum is kept as history
+  but the dataset is now ~150 entries. This is still a single hand-editable
+  JSON file per 3.4, just a bigger one.
+- **Presentation-quality NFR added** to section 3.4. The original doc said
+  nothing about how the app should look, which made "make it look better"
+  unmeasurable. The new NFR states the bar (type scale, spacing rhythm,
+  focus states, hierarchy, light/dark) while explicitly restating that it
+  does not license a framework or build step.
+- **Phase 3/4 FRs renumbered again** to make room for FR-11: articles are
+  now FR-12–FR-15, speech is FR-16–FR-19.
+
+### Rotation impact of growing the dataset (noted, not a problem)
+
+Rotation is `daysSinceEpoch mod entries.length`, so changing the entry count
+changes which entry any given day maps to. In practice this is invisible
+here: the epoch is 2026-08-06 and today is 2026-08-06, so day index 0 maps
+to entry index 0 under any array length, and the only day of history that
+exists is unaffected. FR-6 ("no repeat until the full set has cycled") still
+holds — it's a property of the modulo walk, not of the specific length. If
+the dataset is edited again *after* meaningful history accumulates, past
+days would re-derive to different entries than were actually shown; that's
+inherent to the computed-`date_featured` decision logged above and is
+acceptable while the app has no stored history.
+
 ## Hosting: GitHub Pages instead of Netlify/Vercel
 
 Section 6 lists Netlify/Vercel free tier as the hosting choice, and 3.4 says

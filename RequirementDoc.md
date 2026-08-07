@@ -32,7 +32,7 @@ A free, self-built Spanish learning app centered on four features: a daily word/
 | FR-2 | Entry rotation is deterministic — same entry shown all day, changes automatically at local midnight or a fixed cutoff. |
 | FR-3 | Each entry shows: Spanish text, English translation (togglable/hidden by default), type (word/sentence), and optional difficulty tag. |
 | FR-4 | User can browse a history list of previously featured entries. |
-| FR-5 | Entries are seeded from a static dataset (~30+ hand-written entries at launch). |
+| FR-5 | Entries are seeded from a static dataset of hand-written entries (~150 at time of writing; ~30+ was the original launch minimum). |
 | FR-6 | No entry repeats until the full set has been cycled through once. |
 
 ### 3.3 Data model (Phase 1 subset)
@@ -44,6 +44,7 @@ entries
   type            // "word" | "sentence"
   source          // "manual" (only source in MVP)
   difficulty       // optional, 1-5
+  hint             // contextual clue, must not contain the answer (see FR-11)
   date_featured    // date this entry was/will be shown
 ```
 
@@ -51,6 +52,7 @@ entries
 - Fully static (HTML/JS or React build) — deployable with no server.
 - Loads and displays today's entry in under 1 second on a typical connection.
 - Entry data lives in a single JSON file, hand-editable without tooling.
+- **Presentation quality:** the UI should feel considered, not utilitarian — a deliberate type scale, consistent spacing rhythm, visible focus states for keyboard use, and clear visual hierarchy between the featured entry and secondary controls. Must read well in both light and dark colour schemes. This is a quality bar, not a licence to add a framework or build step (see section 2 constraints).
 
 ### 3.5 Out of scope for Phase 1
 - Auto-generated entries from articles (Phase 2).
@@ -80,9 +82,15 @@ entries
 | FR-8 | User can choose the practice direction (ES→EN or EN→ES) per prompt, or have it randomized. |
 | FR-9 | User types an answer and submits it; the app compares it against the expected translation and shows correct/incorrect feedback plus the expected answer. |
 | FR-10 | Answer checking is a simple string comparison (case-insensitive, leading/trailing whitespace trimmed) — no fuzzy matching, synonyms, or grammar grading, consistent with the MVP non-goal of "grammar grading." |
+| FR-11 | User can reveal a hint for the current prompt. The hint is a hand-written contextual clue stored per entry (usage note, example, or register/gender cue) — it must help the learner recall the answer without containing the answer itself. Hints are hidden by default and reset when a new prompt is drawn. |
 
 ### 4.3 Data model additions
-None. Practice prompts are drawn from the existing `entries` fields (`spanish_text`, `english_text`); no new stored fields and no persisted practice-attempt history in this phase.
+Adds one field to `entries`:
+```
+entries
+  hint             // hand-written contextual clue, must not contain the answer
+```
+No persisted practice-attempt history in this phase.
 
 ### 4.4 Non-functional requirements
 - Fully static, client-side only — no new dependencies, no backend, no API keys.
@@ -97,6 +105,7 @@ None. Practice prompts are drawn from the existing `entries` fields (`spanish_te
 - [ ] User can select or be assigned a practice direction (ES→EN or EN→ES).
 - [ ] User can type an answer and submit it.
 - [ ] App shows correct/incorrect feedback and the expected answer.
+- [ ] User can reveal a per-entry hint that does not contain the answer.
 - [ ] Works fully static/offline, zero recurring cost.
 
 ---
@@ -110,10 +119,10 @@ None. Practice prompts are drawn from the existing `entries` fields (`spanish_te
 ### 5.2 Functional requirements
 | ID | Requirement |
 |----|-------------|
-| FR-11 | App periodically fetches articles from a configured set of free RSS feeds (Spanish-language sources). |
-| FR-12 | Articles are translated using a free translation engine (e.g., LibreTranslate self-hosted, or Argos Translate offline). |
-| FR-13 | User can view an article in Spanish, English, or side-by-side. |
-| FR-14 | User can select unknown words/phrases from an article to add to the `entries` dataset for future word-of-day rotation (requires manual approval before saving). |
+| FR-12 | App periodically fetches articles from a configured set of free RSS feeds (Spanish-language sources). |
+| FR-13 | Articles are translated using a free translation engine (e.g., LibreTranslate self-hosted, or Argos Translate offline). |
+| FR-14 | User can view an article in Spanish, English, or side-by-side. |
+| FR-15 | User can select unknown words/phrases from an article to add to the `entries` dataset for future word-of-day rotation (requires manual approval before saving). |
 
 ### 5.3 Data model additions
 ```
@@ -141,10 +150,10 @@ articles
 ### 6.2 Functional requirements
 | ID | Requirement |
 |----|-------------|
-| FR-15 | App can capture spoken audio via the browser and transcribe it (Web Speech API `SpeechRecognition`). |
-| FR-16 | App compares the transcript against the target sentence using basic string similarity (not full grammar grading). |
-| FR-17 | App can read a target sentence aloud via TTS (`SpeechSynthesis`) so the user has a reference pronunciation. |
-| FR-18 | Each attempt is logged with transcript, target, and a pass/fail or similarity score. |
+| FR-16 | App can capture spoken audio via the browser and transcribe it (Web Speech API `SpeechRecognition`). |
+| FR-17 | App compares the transcript against the target sentence using basic string similarity (not full grammar grading). |
+| FR-18 | App can read a target sentence aloud via TTS (`SpeechSynthesis`) so the user has a reference pronunciation. |
+| FR-19 | Each attempt is logged with transcript, target, and a pass/fail or similarity score. |
 
 ### 6.3 Data model additions
 ```
