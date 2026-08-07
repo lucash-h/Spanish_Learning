@@ -54,15 +54,40 @@
   `entryCard.js`'s date tag is now optional since browsed entries aren't
   tied to a specific day.
 
+- **Phase 2: Writing Practice (FR-7–FR-10), scope added 2026-08-06** at the
+  project owner's request — see `reports/change-requests.md` for the
+  RequirementDoc.md/CLAUDE.md restructuring this required (old Phase 2/3
+  renumbered to Phase 3/4).
+  - `js/practiceLogic.js`: pure answer-checking (case-insensitive,
+    whitespace-trimmed exact match, FR-10) and prompt selection
+    (`pickRandomEntry`/`pickDirection`/`getPromptForEntry`, injectable RNG
+    for deterministic tests, FR-7/FR-8/FR-9).
+  - `practice.html` + `js/practice.js`: direction selector (ES→EN, EN→ES,
+    Random), prompt card, answer form, correct/incorrect feedback with the
+    expected answer shown on a miss, "Next word" to draw a new prompt.
+  - Nav links added: Practice from `index.html`/`history.html`, Today/
+    History from `practice.html`.
+  - `docs/testing-plan.md` updated with the Phase 2 test plan before tests
+    were written, per CLAUDE.md. `tests/practiceLogic.test.js` added
+    (12 new tests: answer-checking edge cases, RNG-injected prompt
+    selection, direction-to-field mapping). 28/28 passing (`npm test`).
+  - Verified in a real headless-Chromium run: default direction, correct-
+    and wrong-answer feedback paths (with correct/incorrect CSS classes),
+    input disabling after submit, "Next word" drawing a fresh prompt,
+    direction switching, and nav links between all three pages.
+  - No persisted practice-attempt history — see change-requests.md for why
+    that was scoped out (logged as an open question in RequirementDoc.md
+    section 8 instead).
+
 ## In progress
-- Nothing mid-flight. "Browse other words" is implemented, tested
-  (16/16 `npm test`), and verified in headless Chromium; not yet committed.
+- Nothing mid-flight. Phase 2 is implemented, tested, and verified; not yet
+  committed.
 
 ## Next
-- Commit the "browse other words" feature once approved, then push. Phase 1
-  itself is otherwise functionally done — see "Blockers" for the one
-  remaining step to satisfy the "deployed, publicly reachable URL"
-  acceptance criterion.
+- Commit the Phase 2 (Writing Practice) work once approved, then push.
+  After that, all Phase 1 + Phase 2 acceptance criteria (3.6, 4.6) are met
+  — see "Blockers" for the one remaining step (GitHub Pages source setting)
+  to satisfy the "deployed, publicly reachable URL" criterion.
 
 ## Blockers / decisions pending
 - **Deployment is not yet live.** `dev` and `main` are both pushed to

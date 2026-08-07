@@ -1,8 +1,10 @@
 # Spanish Word/Sentence of the Day
 
-Phase 1 MVP from `RequirementDoc.md`: a free, static site that shows one
-Spanish word or sentence per day, with a toggleable English translation and
-a history of past entries. No backend, no build step, no paid services.
+Phase 1 & Phase 2 from `RequirementDoc.md`: a free, static site that shows
+one Spanish word or sentence per day (with a toggleable English translation
+and a history of past entries), plus a writing-practice mode that quizzes
+translation in either direction against the full entry set. No backend, no
+build step, no paid services.
 
 ## Run locally
 
@@ -15,7 +17,7 @@ npx serve .
 ```
 
 Then open `index.html` (e.g. `http://localhost:3000`) in a browser.
-`history.html` is linked from the top nav.
+`history.html` and `practice.html` are linked from the top nav.
 
 ## Test
 
@@ -46,18 +48,23 @@ For GitHub Pages via this repo's workflow:
 ## Project structure
 
 ```
-index.html          Today's entry (FR-1, FR-2, FR-3, FR-6)
-history.html         Past entries (FR-4)
-css/style.css         Shared styling
-js/rotation.js        Deterministic date -> entry logic (pure, tested)
-js/validateEntries.js Data integrity checks (pure, tested)
-js/app.js             DOM wiring for index.html
-js/history.js         DOM wiring for history.html
-data/entries.json     Seed dataset — hand-editable, single file (FR-5)
-tests/                node:test suite
-docs/testing-plan.md  Testing plan (written before the tests)
-reports/              Change/decision log against RequirementDoc.md
-PROGRESS.md           Live status — done / in progress / next / blockers
+index.html            Today's entry (FR-1, FR-2, FR-3, FR-6)
+history.html           Past entries (FR-4)
+practice.html           Writing practice (FR-7, FR-8, FR-9, FR-10)
+css/style.css           Shared styling
+js/rotation.js          Deterministic date -> entry logic (pure, tested)
+js/validateEntries.js   Data integrity checks (pure, tested)
+js/practiceLogic.js     Answer checking + prompt selection (pure, tested)
+js/entryCard.js         Shared entry-card rendering (index.html, steppers)
+js/stepper.js           Shared one-at-a-time browsing UI (history, index)
+js/app.js               DOM wiring for index.html
+js/history.js           DOM wiring for history.html
+js/practice.js           DOM wiring for practice.html
+data/entries.json       Seed dataset — hand-editable, single file (FR-5)
+tests/                  node:test suite
+docs/testing-plan.md    Testing plan (written before the tests)
+reports/                Change/decision log against RequirementDoc.md
+PROGRESS.md             Live status — done / in progress / next / blockers
 ```
 
 ## Editing entries
@@ -67,6 +74,17 @@ PROGRESS.md           Live status — done / in progress / next / blockers
 (currently always `"manual"`), and optional `difficulty` (integer 1-5).
 No other file needs to change — rotation and history are both computed from
 the array's length and order, not from any date stored per entry.
+
+## Writing practice
+
+`practice.html` quizzes translation against every entry in
+`data/entries.json` (not just today's word). Pick a direction — Spanish →
+English, English → Spanish, or Random (re-rolled each prompt) — type your
+answer, and submit to see whether it matched. Checking is a simple
+case-insensitive, whitespace-trimmed string comparison (FR-10) — no fuzzy
+matching or grammar grading, in keeping with the MVP's non-goals. Nothing is
+persisted between prompts or page loads; see `reports/change-requests.md`
+for why practice-attempt history was left out of Phase 2.
 
 ## How rotation works
 

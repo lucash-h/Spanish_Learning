@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Writing Practice</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Writing Practice</h1>
+      <nav><a href="index.html">Today</a> <a href="history.html">History</a></nav>
+    </header>
+
+    <fieldset id="direction-select" class="direction-select">
+      <legend>Direction</legend>
+      <label><input type="radio" name="direction" value="es-to-en" checked /> Spanish → English</label>
+      <label><input type="radio" name="direction" value="en-to-es" /> English → Spanish</label>
+      <label><input type="radio" name="direction" value="random" /> Random</label>
+    </fieldset>
+
+    <section id="practice-card" class="card" aria-live="polite">
+      <p>Loading practice prompt&hellip;</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/practice.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Testing Plan — Phase 1
+# Testing Plan — Phase 1 & Phase 2
 
 ## Tooling
 
@@ -49,18 +49,38 @@
 - Dates in the returned items render to the expected ISO string via
   `formatDateISO`.
 
+### 4. Writing practice logic (`js/practiceLogic.js`) — FR-7, FR-8, FR-9, FR-10
+- **Answer checking (`checkAnswer`):** case-insensitive (`"Hola"` matches
+  `"hola"`), leading/trailing whitespace ignored, exact match required
+  otherwise (no fuzzy/partial credit — a single wrong character fails),
+  empty/whitespace-only input never matches a non-empty expected answer.
+- **Prompt selection (`pickRandomEntry`, `pickDirection`):** deterministic
+  given an injected RNG function (e.g. a function returning a fixed
+  sequence of values in `[0, 1)`), so prompt selection is testable without
+  relying on `Math.random`. Covers: picking index 0 vs. the last index vs.
+  a middle index from a fixture array, and each direction ("es-to-en",
+  "en-to-es") being selected correctly for its corresponding RNG value.
+- **Direction determines prompt/expected pairing:** given a fixed entry and
+  each direction, the prompt text and expected-answer text swap correctly
+  between `spanish_text` and `english_text`.
+
 ## Explicitly out of scope
 
-- Browser rendering / DOM behavior (`app.js`, `history.js` DOM wiring) —
-  not unit-testable without a browser and adds a dependency for little
-  value at this scope; verified manually instead (see PROGRESS.md).
+- Browser rendering / DOM behavior (`app.js`, `history.js`, `practice.js`
+  DOM wiring) — not unit-testable without a browser and adds a dependency
+  for little value at this scope; verified manually instead (see
+  PROGRESS.md).
 - Any third-party library or browser API behavior (there are none in
-  Phase 1 beyond `fetch`, which is only used in the DOM-wiring files that
+  Phase 1/2 beyond `fetch`, which is only used in the DOM-wiring files that
   are out of scope above).
+- Fuzzy/synonym-aware answer matching — explicitly out of scope per FR-10
+  and the MVP non-goal of grammar grading, so there is nothing to test
+  beyond exact (normalized) string comparison.
 
 ## File layout
 
 - `tests/rotation.test.js`
 - `tests/validateEntries.test.js`
 - `tests/data-integrity.test.js` (loads the real `data/entries.json`)
+- `tests/practiceLogic.test.js`
 - `.github/workflows/test.yml` — runs `npm test` on push/PR.
