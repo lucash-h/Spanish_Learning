@@ -79,15 +79,68 @@
     that was scoped out (logged as an open question in RequirementDoc.md
     section 8 instead).
 
+- **Phase 1/2 revision, 2026-08-06** (owner request: better look and feel,
+  hints, bigger dataset). Doc changes logged in `reports/change-requests.md`;
+  FR-11 added, Phase 3/4 FRs renumbered to FR-12–FR-15 / FR-16–FR-19.
+  - `data/entries.json` grown from 32 to **150** entries, every one with a
+    hand-written `hint`. Difficulties spread 1-5 (30/36/32/31/21), 99 words
+    and 51 sentences, ordered so difficulty varies day to day rather than
+    running easy-to-hard in blocks.
+  - **FR-11 hints:** "Show hint" on the practice page (hidden by default,
+    resets per prompt) and a collapsed `<details>` hint on the entry card
+    shared by the Today, History-stepper and Browse views.
+  - `js/validateEntries.js` now checks that a `hint` is a non-empty string
+    and does not contain its own `spanish_text`/`english_text`, and that no
+    two entries share a `spanish_text` or `english_text`.
+  - **Bug found and fixed while expanding the data:** `el desafío` and
+    `el reto` were both glossed "the challenge", so the EN→ES prompt had
+    two valid answers but FR-10's exact match accepted only one. `el reto`
+    is now "the dare", and the duplicate-text rule above is a regression
+    test for it.
+  - `css/style.css` rewritten against the new presentation NFR (3.4):
+    design tokens, ~1.25 type scale, 4px spacing rhythm, card elevation,
+    primary/secondary button hierarchy, difficulty pips replacing the
+    "difficulty 3" text tag, `aria-current` nav highlighting, shared
+    focus-visible treatment, and a reduced-motion guard. A dark-mode
+    contrast bug (white text on the light accent) was caught in screenshot
+    review and fixed with an explicit `--accent-fg` token.
+  - Tests: 41/41 passing across the Phase 1/2 suite (was 28). Testing plan
+    updated before the tests were written, per CLAUDE.md.
+  - Verified in headless Chromium, light and dark: hint reveal/reset, no
+    hint leaking its answer, correct/incorrect paths, steppers at 150
+    entries, nav active states, zero console/page errors.
+
 ## In progress
-- Nothing mid-flight. Phase 2 is implemented, tested, and verified; not yet
-  committed.
+- Nothing mid-flight. The Phase 1/2 revision is implemented, tested, and
+  verified.
 
 ## Next
-- Commit the Phase 2 (Writing Practice) work once approved, then push.
-  After that, all Phase 1 + Phase 2 acceptance criteria (3.6, 4.6) are met
-  — see "Blockers" for the one remaining step (GitHub Pages source setting)
-  to satisfy the "deployed, publicly reachable URL" criterion.
+- Push, then confirm the Pages deploy (see Blockers). All Phase 1 + Phase 2
+  acceptance criteria (3.6, 4.6) are met except the deployed-URL one.
+
+## Wordle-style game — built in parallel, follow-ups outstanding
+Commit `bfe04aa` added a Spanish word-guessing game (`wordle.html`,
+`js/wordle.js`, `js/wordleLogic.js`, `data/wordle-words.json`,
+`css/wordle.css`, `tests/wordleLogic.test.js` — 25 tests, so `npm test`
+reports 66 overall rather than the 41 in the Phase 1/2 suite). It was built
+concurrently with the Phase 1/2 revision above and landed first; the two
+did not touch the same files. Deliberately left outstanding, because the
+relevant files were mid-edit at the time:
+
+- ~~No nav link~~ **done** — a "Game" link is now in the nav on all four
+  pages, so the game is reachable rather than URL-only. Done here because
+  an unreachable page is a broken deliverable; the scope question below is
+  still open and unaffected by it.
+- **Not in `RequirementDoc.md`** — no FRs describe it, so it sits outside
+  the Phase 1 + Phase 2 scope `CLAUDE.md` defines. Recommended shape is to
+  *append* it as a new phase rather than insert, since inserting would
+  force a third FR renumbering and invalidate the FR references already
+  written into `README.md`, `docs/testing-plan.md` and commit messages.
+- **No `reports/change-requests.md` entry**, which the CLAUDE.md process
+  requires for a scope change of this kind.
+- **No persistence** — refreshing restarts the daily puzzle. Consistent
+  with the app's existing no-storage stance, but it is the thing people
+  most expect from a daily game.
 
 ## Blockers / decisions pending
 - **Deployment is not yet live.** `dev` and `main` are both pushed to

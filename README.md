@@ -69,11 +69,24 @@ PROGRESS.md             Live status — done / in progress / next / blockers
 
 ## Editing entries
 
-`data/entries.json` is a plain array. Add an object with `id`,
-`spanish_text`, `english_text`, `type` (`"word"` or `"sentence"`), `source`
-(currently always `"manual"`), and optional `difficulty` (integer 1-5).
-No other file needs to change — rotation and history are both computed from
-the array's length and order, not from any date stored per entry.
+`data/entries.json` is a plain array of ~150 entries. Add an object with
+`id`, `spanish_text`, `english_text`, `type` (`"word"` or `"sentence"`),
+`source` (currently always `"manual"`), plus optional `difficulty` (integer
+1-5) and `hint`. No other file needs to change — rotation and history are
+both computed from the array's length and order, not from any date stored
+per entry.
+
+Two rules the test suite enforces, so `npm test` will catch a bad edit:
+
+- **A `hint` must not contain its own `spanish_text` or `english_text`.**
+  A hint that includes the answer defeats the point (FR-11).
+- **No two entries may share a `spanish_text` or an `english_text`.** Two
+  entries glossed the same way would give a practice prompt two valid
+  answers while exact matching accepts only one, marking a correct answer
+  wrong.
+
+Note that changing the number of entries shifts which entry maps to which
+date, since rotation is `daysSinceEpoch mod entries.length`.
 
 ## Writing practice
 
@@ -85,6 +98,13 @@ case-insensitive, whitespace-trimmed string comparison (FR-10) — no fuzzy
 matching or grammar grading, in keeping with the MVP's non-goals. Nothing is
 persisted between prompts or page loads; see `reports/change-requests.md`
 for why practice-attempt history was left out of Phase 2.
+
+Stuck on a prompt? **Show hint** reveals that entry's hand-written clue —
+a gender or conjugation cue, a usage note, or an English cognate — without
+giving the answer away (FR-11). Hints are hidden by default and reset with
+each new prompt. The same hint is available on the Today and History cards
+under a collapsed **Hint** section, as a nudge before revealing the
+translation outright.
 
 ## How rotation works
 
