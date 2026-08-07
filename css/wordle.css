@@ -1,0 +1,224 @@
+/* Wordle-style game styles.
+   Deliberately a separate file that builds on the shared tokens in
+   style.css (--fg, --bg, --card-bg, --border, --accent, --muted), so a
+   restyle of the main sheet carries through here automatically. */
+
+:root {
+  --tile-correct: #4a8f5b;
+  --tile-present: #b59a3c;
+  --tile-absent: #7a7a7a;
+  --tile-empty-border: var(--border);
+  --on-tile: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tile-correct: #5fa570;
+    --tile-present: #c9ad4d;
+    --tile-absent: #4f4f4f;
+  }
+}
+
+.wordle-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+  min-height: 1.4em;
+}
+
+.wordle-status.won {
+  color: var(--tile-correct);
+  font-weight: 600;
+}
+
+.wordle-status.lost {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wordle-grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 0.35rem;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.wordle-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+}
+
+.wordle-tile {
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid var(--tile-empty-border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.wordle-tile.filled {
+  border-color: var(--muted);
+}
+
+.wordle-tile.correct {
+  background: var(--tile-correct);
+  border-color: var(--tile-correct);
+  color: var(--on-tile);
+}
+
+.wordle-tile.present {
+  background: var(--tile-present);
+  border-color: var(--tile-present);
+  color: var(--on-tile);
+}
+
+.wordle-tile.absent {
+  background: var(--tile-absent);
+  border-color: var(--tile-absent);
+  color: var(--on-tile);
+}
+
+.wordle-row.invalid {
+  animation: wordle-shake 300ms;
+}
+
+@keyframes wordle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordle-row.invalid { animation: none; }
+  .wordle-tile { transition: none; }
+}
+
+.wordle-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.wordle-keyboard-row {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.wordle-key {
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  min-width: 2rem;
+  padding: 0.75rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--card-bg);
+  color: var(--fg);
+  cursor: pointer;
+  flex: 1;
+  max-width: 2.75rem;
+}
+
+.wordle-key.wide {
+  flex: 1.5;
+  max-width: 4.5rem;
+  font-size: 0.75rem;
+}
+
+.wordle-key:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.wordle-key:disabled {
+  cursor: default;
+}
+
+.wordle-key.correct {
+  background: var(--tile-correct);
+  border-color: var(--tile-correct);
+  color: var(--on-tile);
+}
+
+.wordle-key.present {
+  background: var(--tile-present);
+  border-color: var(--tile-present);
+  color: var(--on-tile);
+}
+
+.wordle-key.absent {
+  background: var(--tile-absent);
+  border-color: var(--tile-absent);
+  color: var(--on-tile);
+  opacity: 0.75;
+}
+
+.wordle-answer {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.wordle-answer .answer-word {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.wordle-answer .answer-english {
+  color: var(--muted);
+  margin: 0;
+}
+
+.wordle-modes {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* Both modes read as secondary until selected, so the active one is the
+   only thing carrying the accent colour. */
+.wordle-mode-btn {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.wordle-mode-btn:hover {
+  border-color: var(--muted);
+}
+
+.wordle-mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-tile);
+}
+
+@media (max-width: 400px) {
+  .wordle-tile {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.3rem;
+  }
+  .wordle-key {
+    min-width: 1.6rem;
+    padding: 0.65rem 0.2rem;
+  }
+}

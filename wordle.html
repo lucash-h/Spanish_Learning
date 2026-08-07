@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palabra del Día — Spanish Word Game</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wordle.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Palabra del Día</h1>
+      <nav>
+        <a href="index.html">Today</a>
+        <a href="history.html">History</a>
+        <a href="practice.html">Practice</a>
+      </nav>
+    </header>
+
+    <div class="wordle-modes">
+      <button type="button" id="mode-daily" class="wordle-mode-btn">Daily puzzle</button>
+      <button type="button" id="mode-random" class="wordle-mode-btn">New random word</button>
+    </div>
+
+    <p id="wordle-status" class="wordle-status" aria-live="polite">Guess the 5-letter Spanish word.</p>
+
+    <div id="wordle-grid" class="wordle-grid" aria-label="Guess grid"></div>
+
+    <div id="wordle-answer" hidden></div>
+
+    <div id="wordle-keyboard" class="wordle-keyboard"></div>
+
+    <p class="empty-state">
+      Accents are optional — type <em>avion</em> for <em>avión</em>. Guesses must
+      be words from this game's list.
+    </p>
+  </main>
+
+  <script type="module" src="js/wordle.js"></script>
+</body>
+</html>
