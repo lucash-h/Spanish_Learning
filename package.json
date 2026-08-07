@@ -1,0 +1,10 @@
+{
+  "name": "spanish-word-of-the-day",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phase 1: Word/Sentence of the Day — static site, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

@@ -22,12 +22,21 @@
   browser run (1 item today, since today == rotation epoch).
 - `css/style.css`: shared styling, light/dark aware.
 
+- `docs/testing-plan.md` written before the tests, per CLAUDE.md.
+- Test suite (`tests/*.test.js`, Node's built-in `node:test` runner, zero
+  deps): rotation determinism/day-boundary/no-repeat-until-cycle/epoch
+  wraparound, validateEntries unit tests, and data-integrity tests against
+  the real seed file. 16/16 passing locally (`npm test`).
+- `.github/workflows/test.yml`: GitHub Actions CI (free tier), runs
+  `npm test` on push/PR to `main`/`dev`.
+- `package.json` added (no dependencies) solely to declare `"type": "module"`
+  and the `npm test` script — does not add a build step or bundler.
+
 ## In progress
 - Nothing mid-flight.
 
 ## Next
-- Write `docs/testing-plan.md`, then implement the test suite (node:test)
-  and GitHub Actions CI.
+- Add deploy config (GitHub Pages) and write `README.md`.
 
 ## Blockers / decisions pending
 - None currently. See `reports/change-requests.md` for resolved ambiguities.
