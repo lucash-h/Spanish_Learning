@@ -13,12 +13,21 @@
 - `js/validateEntries.js`: data integrity checks (required fields, valid type,
   difficulty range, duplicate ids) used by the test suite.
 
+- `index.html` + `js/app.js`: displays today's entry (Spanish text, type,
+  difficulty, date) with a toggleable translation, hidden by default (FR-3).
+  Verified in a real headless-Chromium run against a static file server:
+  correct entry rendered, toggle button shows/hides translation text.
+- `history.html` + `js/history.js`: lists past entries by re-deriving them
+  from rotation (FR-4), no stored history state. Verified in the same
+  browser run (1 item today, since today == rotation epoch).
+- `css/style.css`: shared styling, light/dark aware.
+
 ## In progress
 - Nothing mid-flight.
 
 ## Next
-- Build `index.html` + `js/app.js`: display today's entry with toggleable
-  translation (FR-3).
+- Write `docs/testing-plan.md`, then implement the test suite (node:test)
+  and GitHub Actions CI.
 
 ## Blockers / decisions pending
 - None currently. See `reports/change-requests.md` for resolved ambiguities.
